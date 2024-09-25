@@ -1,12 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, Button, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
+import axios from 'axios';
 
 export default function CameraScreen() {
-    const [facing, setFacing] = useState<CameraType>('back');
-    const [permission, requestPermission] = useCameraPermissions();
-    const [photoUri, setPhotoUri] = useState<string | null>(null); // State for captured photo
+    const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
+    const [permission, requestPermission] = useCameraPermissions(); // Permission for using the Camera
+    const [photoUri, setPhotoUri] = useState<string | null>(null); // CAPTURED PHOTO State
     const cameraRef = useRef<Camera | null>(null); // Ref for camera
+    const [recognizedBanknote, setRecognizedBanknote] = useState(null); // Recognition State
 
     if (!permission) {
         // Camera permissions are still loading.
@@ -31,8 +33,36 @@ export default function CameraScreen() {
         if (cameraRef.current) {
             const photo = await cameraRef.current.takePictureAsync();
             setPhotoUri(photo.uri); // Set the photo URI
+            await recognizeBanknote(photo.uri); // Call the Recognition function
         }
     }
+
+    async function recognizeBanknote(photoUri : string) {
+        if (!photoUri) return;
+        
+        const response = await fetch(photoUri);
+        const blob = await response.blob(); // Convert the URI to Blob
+
+        const formData = new FormData();
+        formData.append('file', blob, 'photo.jpg'); // Add blob to FormData with a filename
+    
+        try {
+            const response = await axios.post('http://172.16.133.101:8000/recognize/', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
+    
+            const recognizedBanknote = response.data.recognized_banknote;
+            console.log(recognizedBanknote);
+            setRecognizedBanknote(recognizedBanknote); // Update state with the recognition result
+            // Handle/display recognized banknote information here
+        } catch (error) {
+            console.error("Error recognizing banknote:", error);
+        }
+
+    }
+    
 
     return (
         <View style={styles.container}>
@@ -49,7 +79,7 @@ export default function CameraScreen() {
                 {photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />}
             </View>
             <Text style={styles.recognitionText}>
-                {photoUri ? "Recognized banknote is:\n 50 BGN" : "No photo taken yet."}
+                {recognizedBanknote ? `Recognized banknote is:\n ${recognizedBanknote[0].label}` : "No photo taken yet."}
             </Text>
         </View>
     );
