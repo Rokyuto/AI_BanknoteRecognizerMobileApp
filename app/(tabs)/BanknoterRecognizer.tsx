@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, Button, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, Text, Button, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 
 export default function CameraScreen() {
@@ -23,7 +23,7 @@ export default function CameraScreen() {
         );
     }
 
-    async function takePicture() {
+    async function takePhoto() {
         if (cameraRef.current) {
             const photo = await cameraRef.current.takePictureAsync();
             setPhotoUri(photo.uri); // Set the photo URI
@@ -37,7 +37,7 @@ export default function CameraScreen() {
                 <CameraView style={styles.camera} ref={cameraRef} facing={facing} />
             </View>
             <View style={styles.buttonContainer}>
-                <TouchableOpacity style={styles.button} onPress={takePicture}>
+                <TouchableOpacity style={styles.button} onPress={takePhoto}>
                     <Text style={styles.buttonText}>Take a photo</Text>
                 </TouchableOpacity>
             </View>
