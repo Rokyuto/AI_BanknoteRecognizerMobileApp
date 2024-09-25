@@ -16,9 +16,13 @@ export default function CameraScreen() {
     if (!permission.granted) {
         // Camera permissions are not granted yet.
         return (
-            <View style={styles.container}>
-                <Text style={styles.message}>We need your permission to show the camera</Text>
-                <Button onPress={requestPermission} title="Grant Permission" />
+            <View style={styles.permissionContainer}>
+                <View style={styles.messageBox}>
+                    <Text style={styles.message}>Needs permission to use the camera</Text>
+                </View>
+                <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
+                    <Text style={styles.permissionButtonText}>Grant Permission</Text>
+                </TouchableOpacity>
             </View>
         );
     }
@@ -54,16 +58,56 @@ export default function CameraScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
+        backgroundColor: '#89CFF0',
         alignItems: 'center',
+    },
+    // ----------------------------------------------- PERMISSION COMPONENTS STYLE -----------------------------------------------
+    permissionContainer: {
+        flex: 1,
+        justifyContent: 'center', // Center the content vertically
+        alignItems: 'center', // Center the content horizontally
+        backgroundColor: '#89CFF0',
+    },
+    messageBox: {
+        backgroundColor: '#f0f0f0',
+        borderRadius: 8,
+        padding: 15,
+        marginBottom: 20,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 3,
+        elevation: 5, // For Android shadow
     },
     message: {
         textAlign: 'center',
-        paddingBottom: 10,
+        fontSize: 20,
+        fontWeight: '600',
+        color: '#333',
     },
+    permissionButton: {
+        backgroundColor: '#007bff', // Blue background color
+        paddingVertical: 12,
+        paddingHorizontal: 30,
+        borderRadius: 8,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 3,
+        elevation: 5, // Android shadow
+        marginTop: 10,
+    },
+    permissionButtonText: {
+        fontSize: 20,
+        color: '#fff', // White text
+        fontWeight: 'bold',
+        textAlign: 'center',
+    },
+    // ----------------------------------------------- BANKNOTE RECOGNIZER COMPONENTS STYLE -----------------------------------------------
     note: {
         margin: 30,
-        color: "black",
+        marginTop: 40,
+        color: "#fff",
         fontSize: 30,
         fontWeight: "bold",
         textAlign: 'center'
@@ -105,7 +149,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         padding: 30,
         paddingTop: 10,
-
     },
     photo: {
         width: '100%', // Adjust width as needed
