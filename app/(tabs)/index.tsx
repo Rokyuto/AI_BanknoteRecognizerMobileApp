@@ -9,41 +9,23 @@ export default function HomeScreen() {
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
+      headerImage = {<Image source={require('@/assets/images/prediction-home-image.jpg')} style={styles.headerImage}/>}
+      >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+        <ThemedText type="title">Hi, dear client!</ThemedText>
         <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({ ios: 'cmd + d', android: 'cmd + m' })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
+      <ThemedView >
+        <ThemedText>I am <ThemedText type="defaultSemiBold">Rokyuto</ThemedText>, and I am really happy to see that You are using my service.</ThemedText>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          Tap the Explore tab to learn more about what's included in this starter app.
-        </ThemedText>
+        <ThemedText type="subtitle">1. Description</ThemedText>
+        <ThemedText>This app aims to help people with <ThemedText type="defaultSemiBold">banknote recognition</ThemedText>.</ThemedText>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
+        <ThemedText type="subtitle">2. How it works</ThemedText>
         <ThemedText>
-          When you're ready, run{' '}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+          Uses an Artificial Intelligence to recognize <ThemedText type="defaultSemiBold">EUR</ThemedText> and <ThemedText type="defaultSemiBold">BGN</ThemedText> banknotes.
         </ThemedText>
       </ThemedView>
     </ParallaxScrollView>
@@ -67,4 +49,9 @@ const styles = StyleSheet.create({
     left: 0,
     position: 'absolute',
   },
+  headerImage: {
+    height: '100%',
+    width: '100%',
+    position: 'absolute',
+  }
 });

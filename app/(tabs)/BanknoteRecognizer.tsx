@@ -42,7 +42,7 @@ export default function CameraScreen() {
             </View>
             <View style={styles.buttonContainer}>
                 <TouchableOpacity style={styles.button} onPress={takePhoto}>
-                    <Text style={styles.buttonText}>Take a photo</Text>
+                    <Text style={styles.buttonText}>{photoUri ? "Retake a photo" : "Take a photo"}</Text>
                 </TouchableOpacity>
             </View>
             <View style={styles.photoContainer}>
