@@ -3,6 +3,7 @@ import { View, Text, Button, TouchableOpacity, Image, StyleSheet, ActivityIndica
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
+import * as Speech from 'expo-speech'; // Text-to-Speach
 
 export default function CameraScreen() {
     const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
@@ -79,6 +80,12 @@ export default function CameraScreen() {
             console.log(axiosResponse.data);
             setRecognizedBanknote(axiosResponse.data.recognized_banknote); // Update state with recognition result
             setResultImage(resultImage);
+
+            if (axiosResponse.data.recognized_banknote) {
+                const banknoteLabel = axiosResponse.data.recognized_banknote[0]?.label;
+                speakRecognition(banknoteLabel); // Call the TTS function
+            }
+
         } catch (error) {
             console.error("Error recognizing banknote:", error);
             setErrorMessage("Something went wrong, please try again.")
@@ -87,6 +94,15 @@ export default function CameraScreen() {
             setLoading(false)
         }
     }
+
+    // Function to speak the recognition result
+    const speakRecognition = (text: string) => {
+    if (text) {
+        Speech.speak(`Recognized banknote is: ${text}`, { pitch: 1.2, rate: 0.9, language: 'en' });
+    } else {
+        Speech.speak("No banknote detected.", { pitch: 1.2, rate: 0.9, language: 'en' });
+    }
+    };
     
 
     return (
