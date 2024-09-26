@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Button, TouchableOpacity, Image, StyleSheet } from 'react-native';
+import { View, Text, Button, TouchableOpacity, Image, StyleSheet, ActivityIndicator } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
@@ -11,6 +11,7 @@ export default function CameraScreen() {
     const cameraRef = useRef<Camera | null>(null); // Ref for camera
     const [recognizedBanknote, setRecognizedBanknote] = useState(null); // Recognition State
     const [resultImage, setResultImage] = useState<string | null>(null); // Result image state
+    const [loading, setLoading] = useState(false); // Loading State
 
     if (!permission) {
         // Camera permissions are still loading.
@@ -52,6 +53,8 @@ export default function CameraScreen() {
 
     async function recognizeBanknote(photoUri: string) {
         if (!photoUri) return;
+
+        setLoading(true);
     
         try {
             // Create a FormData object
@@ -82,6 +85,9 @@ export default function CameraScreen() {
         } catch (error) {
             console.error("Error recognizing banknote:", error);
         }
+        finally{
+            setLoading(false)
+        }
     }
     
 
@@ -104,6 +110,14 @@ export default function CameraScreen() {
                     (recognizedBanknote && recognizedBanknote.length > 0 ? `Recognized banknote is:\n ${recognizedBanknote[0]?.label}` : "No detection.")
                     : "No image taken yet."}
             </Text>
+
+            {loading && (
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" color="#0000ff" />
+                    <Text style={styles.loadingText}>Processing...</Text>
+                </View>
+            )}
+
         </View>
     );
 }
@@ -213,5 +227,20 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         marginBottom: 30,
         textAlign: "center"
-    }
+    },
+    loadingContainer: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.8)', // Semi-transparent background
+    },
+    loadingText: {
+        marginTop: 10,
+        fontSize: 20,
+        color: '#000',
+    },
 });
