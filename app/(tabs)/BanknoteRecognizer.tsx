@@ -53,6 +53,7 @@ export default function CameraScreen() {
         if (!photoUri) return;
 
         setLoading(true);
+        Speech.speak(`The image is processing`, { pitch: 1.2, rate: 0.9, language: 'en' });
         setErrorMessage(null); // Reset Error Message
     
         try {
@@ -72,19 +73,16 @@ export default function CameraScreen() {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
-                timeout: 5000,
+                timeout: 10000,
             });
     
-            //const recognizedBanknote = axiosResponse.data.recognized_banknote;
+            const recognizedBanknote = axiosResponse.data.recognized_banknote;
             const resultImage = `data:image/jpeg;base64,${axiosResponse.data.image}`;
             console.log(axiosResponse.data);
-            setRecognizedBanknote(axiosResponse.data.recognized_banknote); // Update state with recognition result
+            
+            setRecognizedBanknote(recognizedBanknote); // Update state with recognition result
             setResultImage(resultImage);
-
-            if (axiosResponse.data.recognized_banknote) {
-                const banknoteLabel = axiosResponse.data.recognized_banknote[0]?.label;
-                speakRecognition(banknoteLabel); // Call the TTS function
-            }
+            speakRecognition(recognizedBanknote[0]?.label); // Call the TTS function
 
         } catch (error) {
             console.error("Error recognizing banknote:", error);
@@ -97,11 +95,11 @@ export default function CameraScreen() {
 
     // Function to speak the recognition result
     const speakRecognition = (text: string) => {
-    if (text) {
-        Speech.speak(`Recognized banknote is: ${text}`, { pitch: 1.2, rate: 0.9, language: 'en' });
-    } else {
-        Speech.speak("No banknote detected.", { pitch: 1.2, rate: 0.9, language: 'en' });
-    }
+        if (text) {
+            Speech.speak(`Recognized banknote is: ${text}`, { pitch: 1.2, rate: 0.9, language: 'en' });
+        } else {
+            Speech.speak("No banknote detected.", { pitch: 1.2, rate: 0.9, language: 'en' });
+        }
     };
     
 
