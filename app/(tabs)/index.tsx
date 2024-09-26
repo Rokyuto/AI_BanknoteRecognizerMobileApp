@@ -1,4 +1,4 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import { Image, StyleSheet, Linking, Platform } from 'react-native';
 
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
@@ -26,6 +26,12 @@ export default function HomeScreen() {
         <ThemedText type="subtitle">2. How it works</ThemedText>
         <ThemedText>
           Uses an Artificial Intelligence to recognize <ThemedText type="defaultSemiBold">EUR</ThemedText> and <ThemedText type="defaultSemiBold">BGN</ThemedText> banknotes.
+        </ThemedText>
+      </ThemedView>
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">3. Feedback</ThemedText>
+        <ThemedText>
+          Feel free to share your thought about the app or give your estimation via <ThemedText type="defaultSemiBold" style={{ color: '#89CFF0' }} onPress={() => Linking.openURL('mailto:rokyuto@gmail.com?subject=Banknoter Recognition App Feedback')}>THIS LINK</ThemedText>.
         </ThemedText>
       </ThemedView>
     </ParallaxScrollView>
