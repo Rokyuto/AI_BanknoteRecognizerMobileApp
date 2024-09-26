@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { View, Text, Button, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 import axios from 'axios';
+import axiosRetry from 'axios-retry';
 
 export default function CameraScreen() {
     const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
@@ -37,30 +38,47 @@ export default function CameraScreen() {
         }
     }
 
-    async function recognizeBanknote(photoUri : string) {
-        if (!photoUri) return;
-        
-        const response = await fetch(photoUri);
-        const blob = await response.blob(); // Convert the URI to Blob
+    // Configure axios-retry
+    axiosRetry(axios, {
+        retries: 3, // Number of retries
+        retryDelay: (retryCount) => {
+            return retryCount * 1000; // Delay between retries in milliseconds
+        },
+        retryCondition: (error) => {
+            return axiosRetry.isNetworkOrIdempotentRequestError(error);
+        },
+    });
 
-        const formData = new FormData();
-        formData.append('file', blob, 'photo.jpg'); // Add blob to FormData with a filename
+    async function recognizeBanknote(photoUri: string) {
+        if (!photoUri) return;
     
         try {
-            const response = await axios.post('http://172.16.133.101:8000/recognize/', formData, {
+            // Create a FormData object
+            const formData = new FormData();
+            formData.append('file', {
+                uri: photoUri,         // URI of the captured photo
+                type: 'image/jpeg',     // MIME type of the image
+                name: 'photo.jpg',      // Filename for the file
+            });
+    
+            // Axios POST request to the FastAPI backend
+            const axiosResponse = await axios({
+                method: 'POST',
+                url: 'http://172.16.133.101:8000/recognize/',
+                data: formData, // Send the formData
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
+                timeout: 5000,
             });
     
-            const recognizedBanknote = response.data.recognized_banknote;
-            console.log(recognizedBanknote);
-            setRecognizedBanknote(recognizedBanknote); // Update state with the recognition result
-            // Handle/display recognized banknote information here
+            // Parse and log the response
+            const recognizedBanknote = axiosResponse.data.recognized_banknote;
+            console.log(axiosResponse.data);
+            setRecognizedBanknote(axiosResponse.data.recognized_banknote); // Update state with recognition result
         } catch (error) {
             console.error("Error recognizing banknote:", error);
         }
-
     }
     
 
@@ -79,7 +97,9 @@ export default function CameraScreen() {
                 {photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />}
             </View>
             <Text style={styles.recognitionText}>
-                {recognizedBanknote ? `Recognized banknote is:\n ${recognizedBanknote[0].label}` : "No photo taken yet."}
+                {photoUri ?
+                    (recognizedBanknote && recognizedBanknote.length > 0 ? `Recognized banknote is:\n ${recognizedBanknote[0]?.label}` : "No detection.")
+                    : "No image taken yet."}
             </Text>
         </View>
     );

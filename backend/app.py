@@ -16,15 +16,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Load your fine-tuned YOLO model
+model = YOLO('model/yolov8_best.pt')
+
+
 @app.get("/")
 async def root():
     return {"message": "Banknote Recognition Backend is running"}
 
-# Load your fine-tuned YOLO model
-model = YOLO('model/yolov8_best.pt')
 
-@app.get("/recognize/")
-async def recognize_banknote(file: UploadFile = File(...)):
+@app.post("/recognize/")
+async def recognize_banknote(file: UploadFile = File(...)):  # POST method
     # Read the uploaded image
     contents = await file.read()
     image_stream = BytesIO(contents)
@@ -50,6 +52,7 @@ async def recognize_banknote(file: UploadFile = File(...)):
 
     # Return results as a JSON response
     return JSONResponse(content={"recognized_banknote": recognized_data})
+
 
 # Run the app
 if __name__ == "__main__":
