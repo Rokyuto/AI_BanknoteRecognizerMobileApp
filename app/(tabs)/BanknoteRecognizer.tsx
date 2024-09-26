@@ -10,6 +10,7 @@ export default function CameraScreen() {
     const [photoUri, setPhotoUri] = useState<string | null>(null); // CAPTURED PHOTO State
     const cameraRef = useRef<Camera | null>(null); // Ref for camera
     const [recognizedBanknote, setRecognizedBanknote] = useState(null); // Recognition State
+    const [resultImage, setResultImage] = useState<string | null>(null); // Result image state
 
     if (!permission) {
         // Camera permissions are still loading.
@@ -73,9 +74,11 @@ export default function CameraScreen() {
             });
     
             // Parse and log the response
-            const recognizedBanknote = axiosResponse.data.recognized_banknote;
+            //const recognizedBanknote = axiosResponse.data.recognized_banknote;
+            const resultImage = `data:image/jpeg;base64,${axiosResponse.data.image}`;
             console.log(axiosResponse.data);
             setRecognizedBanknote(axiosResponse.data.recognized_banknote); // Update state with recognition result
+            setResultImage(resultImage);
         } catch (error) {
             console.error("Error recognizing banknote:", error);
         }
@@ -94,7 +97,7 @@ export default function CameraScreen() {
                 </TouchableOpacity>
             </View>
             <View style={styles.photoContainer}>
-                {photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />}
+                {resultImage ? <Image source={{ uri: resultImage }} style={styles.photo} /> : (photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />)}
             </View>
             <Text style={styles.recognitionText}>
                 {photoUri ?
