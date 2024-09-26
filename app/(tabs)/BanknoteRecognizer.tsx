@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Button, TouchableOpacity, Image, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Button, TouchableOpacity, Image, StyleSheet, ActivityIndicator, Modal } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
@@ -12,6 +12,7 @@ export default function CameraScreen() {
     const [recognizedBanknote, setRecognizedBanknote] = useState(null); // Recognition State
     const [resultImage, setResultImage] = useState<string | null>(null); // Result image state
     const [loading, setLoading] = useState(false); // Loading State
+    const [errorMessage, setErrorMessage] = useState<string | null>(null); // ErrorMessage State
 
     if (!permission) {
         // Camera permissions are still loading.
@@ -43,18 +44,15 @@ export default function CameraScreen() {
     // Configure axios-retry
     axiosRetry(axios, {
         retries: 3, // Number of retries
-        retryDelay: (retryCount) => {
-            return retryCount * 1000; // Delay between retries in milliseconds
-        },
-        retryCondition: (error) => {
-            return axiosRetry.isNetworkOrIdempotentRequestError(error);
-        },
+        retryDelay: (retryCount) => { return retryCount * 1000 }, // Delay between retries in milliseconds,
+        retryCondition: (error) => {return axiosRetry.isNetworkOrIdempotentRequestError(error)},
     });
 
     async function recognizeBanknote(photoUri: string) {
         if (!photoUri) return;
 
         setLoading(true);
+        setErrorMessage(null); // Reset Error Message
     
         try {
             // Create a FormData object
@@ -76,7 +74,6 @@ export default function CameraScreen() {
                 timeout: 5000,
             });
     
-            // Parse and log the response
             //const recognizedBanknote = axiosResponse.data.recognized_banknote;
             const resultImage = `data:image/jpeg;base64,${axiosResponse.data.image}`;
             console.log(axiosResponse.data);
@@ -84,6 +81,7 @@ export default function CameraScreen() {
             setResultImage(resultImage);
         } catch (error) {
             console.error("Error recognizing banknote:", error);
+            setErrorMessage("Something went wrong, please try again.")
         }
         finally{
             setLoading(false)
@@ -117,6 +115,22 @@ export default function CameraScreen() {
                     <Text style={styles.loadingText}>Processing...</Text>
                 </View>
             )}
+
+            <Modal
+                visible={!!errorMessage}
+                transparent={true}
+                animationType="fade"
+                onRequestClose={() => setErrorMessage(null)}
+            >
+                <View style={styles.modalBackground}>
+                    <View style={styles.modalContainer}>
+                        <Text style={styles.errorMessage}>{errorMessage}</Text>
+                        <TouchableOpacity style={styles.retryButton} onPress={() => setErrorMessage(null)}>
+                            <Text style={styles.retryButtonText}>Close</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
 
         </View>
     );
@@ -228,6 +242,7 @@ const styles = StyleSheet.create({
         marginBottom: 30,
         textAlign: "center"
     },
+    // ----------------------------------------------- LOADING COMPONENTS STYLE -----------------------------------------------
     loadingContainer: {
         position: 'absolute',
         top: 0,
@@ -242,5 +257,35 @@ const styles = StyleSheet.create({
         marginTop: 10,
         fontSize: 20,
         color: '#000',
+    },
+    // ----------------------------------------------- ERROR MESSAGE COMPONENTS STYLE -----------------------------------------------
+    modalBackground: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background
+    },
+    modalContainer: {
+        width: '80%',
+        padding: 20,
+        backgroundColor: '#fff',
+        borderRadius: 10,
+        alignItems: 'center',
+    },
+    errorMessage: {
+        fontSize: 18,
+        color: 'red',
+        textAlign: 'center',
+        marginBottom: 20,
+    },
+    retryButton: {
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        backgroundColor: '#005f73',
+        borderRadius: 5,
+    },
+    retryButtonText: {
+        color: '#fff',
+        fontSize: 18,
     },
 });
