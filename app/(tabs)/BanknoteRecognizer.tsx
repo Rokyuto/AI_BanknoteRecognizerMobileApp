@@ -1,11 +1,11 @@
-import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, Image, StyleSheet, ActivityIndicator, Modal } from 'react-native';
-import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
-import axios from 'axios';
-import axiosRetry from 'axios-retry';
+import React, { useState, useRef, useCallback } from 'react';
+import { View, Text, TouchableOpacity, Image, StyleSheet, ActivityIndicator, Modal } from 'react-native';  // COMPONENTS
+import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera'; // CAMERA
+import axios from 'axios'; // SERVER
+import axiosRetry from 'axios-retry'; // ERROR
 import * as Speech from 'expo-speech'; // Text-to-Speach
-import translation from '@/scripts/translations';
-import { useLanguage } from '@/context/languageContext'; // Import useLanguage
+import translation from '@/scripts/translations'; // TRANSLATION DICTIONARY (ENGLISH and BULGARIAN)
+import { useLanguage } from '@/context/languageContext'; // USE THE CHOSEN LANGUAGE (using useLanguge Function)
 
 export default function BanknoteRecognizer() {
     const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
