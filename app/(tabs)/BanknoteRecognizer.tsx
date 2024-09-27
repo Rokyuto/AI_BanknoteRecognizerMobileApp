@@ -1,11 +1,13 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Button, TouchableOpacity, Image, StyleSheet, ActivityIndicator, Modal } from 'react-native';
+import { View, Text, TouchableOpacity, Image, StyleSheet, ActivityIndicator, Modal } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, Camera } from 'expo-camera';
 import axios from 'axios';
 import axiosRetry from 'axios-retry';
 import * as Speech from 'expo-speech'; // Text-to-Speach
+import translation from '@/scripts/translations';
+import { useLanguage } from '@/context/languageContext'; // Import useLanguage
 
-export default function CameraScreen() {
+export default function BanknoteRecognizer() {
     const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
     const [permission, requestPermission] = useCameraPermissions(); // Permission for using the Camera
     const [photoUri, setPhotoUri] = useState<string | null>(null); // CAPTURED PHOTO State
@@ -14,6 +16,7 @@ export default function CameraScreen() {
     const [resultImage, setResultImage] = useState<string | null>(null); // Result image state
     const [loading, setLoading] = useState(false); // Loading State
     const [errorMessage, setErrorMessage] = useState<string | null>(null); // ErrorMessage State
+    const { language } = useLanguage(); // Access language from context
 
     if (!permission) {
         // Camera permissions are still loading.
@@ -25,10 +28,10 @@ export default function CameraScreen() {
         return (
             <View style={styles.permissionContainer}>
                 <View style={styles.messageBox}>
-                    <Text style={styles.message}>Needs permission to use the camera</Text>
+                    <Text style={styles.message}>{translation[language].permission}</Text>
                 </View>
                 <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
-                    <Text style={styles.permissionButtonText}>Grant Permission</Text>
+                    <Text style={styles.permissionButtonText}>{translation[language].grantPermission}</Text>
                 </TouchableOpacity>
             </View>
         );
@@ -53,7 +56,7 @@ export default function CameraScreen() {
         if (!photoUri) return;
 
         setLoading(true);
-        Speech.speak(`The image is processing`, { pitch: 1.2, rate: 0.9, language: 'en' });
+        Speech.speak(`${translation[language].processing}`, { pitch: 1.2, rate: 0.9, language: 'en' });
         setErrorMessage(null); // Reset Error Message
     
         try {
@@ -86,7 +89,7 @@ export default function CameraScreen() {
 
         } catch (error) {
             console.error("Error recognizing banknote:", error);
-            setErrorMessage("Something went wrong, please try again.")
+            setErrorMessage(translation[language].error)
         }
         finally{
             setLoading(false)
@@ -96,22 +99,22 @@ export default function CameraScreen() {
     // Function to speak the recognition result
     const speakRecognition = (text: string) => {
         if (text) {
-            Speech.speak(`Recognized banknote is: ${text}`, { pitch: 1.2, rate: 0.9, language: 'en' });
+            Speech.speak(`${translation[language].recognizedBanknote} ${text}`, { pitch: 1.2, rate: 0.9, language: language });
         } else {
-            Speech.speak("No banknote detected.", { pitch: 1.2, rate: 0.9, language: 'en' });
+            Speech.speak(translation[language].noRecognition, { pitch: 1.2, rate: 0.9, language: language });
         }
     };
     
 
     return (
         <View style={styles.container}>
-            <Text style={styles.note}> Take a photo of the banknote for recognition </Text>
+            <Text style={styles.note}>{translation[language].note}</Text>
             <View style={styles.cameraContainer}>
                 <CameraView style={styles.camera} ref={cameraRef} facing={facing} />
             </View>
             <View style={styles.buttonContainer}>
                 <TouchableOpacity style={styles.button} onPress={takePhoto}>
-                    <Text style={styles.buttonText}>{photoUri ? "Retake a photo" : "Take a photo"}</Text>
+                    <Text style={styles.buttonText}>{photoUri ? `${translation[language].retakePhoto}` : `${translation[language].takePhoto}`}</Text>
                 </TouchableOpacity>
             </View>
             <View style={styles.photoContainer}>
@@ -119,14 +122,14 @@ export default function CameraScreen() {
             </View>
             <Text style={styles.recognitionText}>
                 {photoUri ?
-                    (recognizedBanknote && recognizedBanknote.length > 0 ? `Recognized banknote is:\n ${recognizedBanknote[0]?.label}` : "No detection.")
-                    : "No image taken yet."}
+                    (recognizedBanknote && recognizedBanknote.length > 0 ? `${translation[language].recognizedBanknote}\n ${recognizedBanknote[0]?.label}` : `${translation[language].noRecognition}`)
+                    : `${translation[language].noImage}`}
             </Text>
 
             {loading && (
                 <View style={styles.loadingContainer}>
                     <ActivityIndicator size="large" color="#0000ff" />
-                    <Text style={styles.loadingText}>Processing...</Text>
+                    <Text style={styles.loadingText}>{translation[language].processing}</Text>
                 </View>
             )}
 
@@ -140,12 +143,11 @@ export default function CameraScreen() {
                     <View style={styles.modalContainer}>
                         <Text style={styles.errorMessage}>{errorMessage}</Text>
                         <TouchableOpacity style={styles.retryButton} onPress={() => setErrorMessage(null)}>
-                            <Text style={styles.retryButtonText}>Close</Text>
+                            <Text style={styles.retryButtonText}>{translation[language].close}</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
             </Modal>
-
         </View>
     );
 }

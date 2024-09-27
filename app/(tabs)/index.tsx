@@ -1,39 +1,65 @@
-import { Image, StyleSheet, Linking, Platform } from 'react-native';
-
+import React from 'react';
+import { View, Button, Image, StyleSheet, Linking, Platform } from 'react-native';
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import * as Speech from 'expo-speech'; // Importing speech
+import translations from "@/scripts/translations"
+import { useLanguage } from '@/context/languageContext'; // Language Context
 
 export default function HomeScreen() {
+  //const [language, setLanguage] = useState<'en' | 'bg'>('en'); // App Language State (Default is English)
+  // Function to handle language change
+  const { language, setLanguage } = useLanguage();
+  const handleLanguageChange = (lang: 'en' | 'bg') => {
+    setLanguage(lang);
+    const languageMessage = translations[lang].languageSet
+    Speech.speak(languageMessage, { language: lang });
+  };
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage = {<Image source={require('@/assets/images/prediction-home-image.jpg')} style={styles.headerImage}/>}
-      >
+      headerImage={<Image source={require('@/assets/images/prediction-home-image.jpg')} style={styles.headerImage} />}
+    >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Hi, dear client!</ThemedText>
+        <ThemedText type="title">{translations[language].greeting}</ThemedText>
         <HelloWave />
       </ThemedView>
-      <ThemedView >
-        <ThemedText>I am <ThemedText type="defaultSemiBold">Rokyuto</ThemedText>, and I am really happy to see that You are using my service.</ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">1. Description</ThemedText>
-        <ThemedText>This app aims to help people with <ThemedText type="defaultSemiBold">banknote recognition</ThemedText>.</ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">2. How it works</ThemedText>
+
+      <ThemedView>
         <ThemedText>
-          Uses an Artificial Intelligence to recognize <ThemedText type="defaultSemiBold">EUR</ThemedText> and <ThemedText type="defaultSemiBold">BGN</ThemedText> banknotes.
+          {language === 'en' ? 'A am ' : 'Аз съм '}
+          <ThemedText type="defaultSemiBold">Rokyuto</ThemedText>, {language === 'en' ? 'and I am really happy to see that You are using my service.' : 'и наистина се радвам да видя, че използвате моята услуга.'}
         </ThemedText>
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">3. Feedback</ThemedText>
+        <ThemedText type="subtitle">{translations[language].descriptionTitle}</ThemedText>
+        <ThemedText>{translations[language].description}</ThemedText>
+      </ThemedView>
+
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">{translations[language].howItWorksTitle}</ThemedText>
+        <ThemedText>{translations[language].howItWorks}</ThemedText>
+      </ThemedView>
+
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">{translations[language].feedbackTitle}</ThemedText>
         <ThemedText>
-          Feel free to share your thought about the app or give your estimation via <ThemedText type="defaultSemiBold" style={{ color: '#89CFF0' }} onPress={() => Linking.openURL('mailto:rokyuto@gmail.com?subject=Banknoter Recognition App Feedback')}>THIS LINK</ThemedText>.
+          {translations[language].feedback}{' '}
+          <ThemedText type="defaultSemiBold" style={{ color: '#89CFF0' }} onPress={() => Linking.openURL('mailto:rokyuto@gmail.com?subject=' + translations[language].feedbackLink)}>
+            {translations[language].feedbackLink}
+          </ThemedText>.
         </ThemedText>
       </ThemedView>
+
+      {/* Language Selection Buttons */}
+      <View style={styles.languageButtonsContainer}>
+        <Button title="English" onPress={() => handleLanguageChange('en')} color={language === 'en' ? '#00bfff' : '#005f73'} />
+        <Button title="Български" onPress={() => handleLanguageChange('bg')} color={language === 'bg' ? '#00bfff' : '#005f73'} />
+      </View>
     </ParallaxScrollView>
   );
 }
@@ -59,5 +85,10 @@ const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
     position: 'absolute',
-  }
+  },
+  languageButtonsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    marginTop: 5,
+  },
 });

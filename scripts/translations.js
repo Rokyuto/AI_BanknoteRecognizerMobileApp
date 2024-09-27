@@ -1,0 +1,50 @@
+export default {
+    en: {
+        // Home Page
+        greeting: "Hi, dear client!",
+        description: "This app aims to help people with banknote recognition.",
+        howItWorks: "Uses an Artificial Intelligence to recognize EUR and BGN banknotes.",
+        feedback: "Feel free to share your thought about the app or give your estimation via",
+        descriptionTitle: "1. Description",
+        howItWorksTitle: "2. How it works",
+        feedbackTitle: "3. Feedback",
+        feedbackLink: "Banknote Recognition App Feedback",
+        languageSet: "Language set to English",
+        // Banknote Recognizer Page
+        permission: "Needs permission to use the camera",
+        grantPermission: "Grant Permission",
+        note: "Take a photo of the banknote for recognition",
+        takePhoto: "Take a photo",
+        retakePhoto: "Retake a photo",
+        noImage: "No image taken yet.",
+        recognizedBanknote: "Recognized banknote is:",
+        noRecognition: "No recognition.",
+        processing: "Processing...",
+        error: "Something went wrong, please try again.",
+        close: "Close",
+    },
+    bg: {
+        // Home Page
+        greeting: "Здравейте, скъпи потребители!",
+        description: "Това приложение цели да помага на хората с разпознаването на банкноти.",
+        howItWorks: "Използва Изкуствен Интелект за разпознаване на банкноти в ЕВРО и ЛЕВ.",
+        feedback: "Не се колебайте да споделите вашето мнение за приложението или да дадете оценка чрез",
+        descriptionTitle: "1. Описание",
+        howItWorksTitle: "2. Как работи",
+        feedbackTitle: "3. Обратна връзка",
+        feedbackLink: "Обратна връзка за приложението за разпознаване на банкноти",
+        languageSet: "Езикът е променен на български",
+        // Banknote Recognizer Page
+        permission: "Необходимо е разрешение за използване на камерата",
+        grantPermission: "Дайте разрешение",
+        note: "Направете снимка на банкнотата за разпознаване",
+        takePhoto: "Направете снимка",
+        retakePhoto: "Направете нова снимка",
+        noImage: "Все още няма направена снимка.",
+        recognizedBanknote: "Разпознатата банкнота е:",
+        noRecognition: "Няма разпозната банкнота.",
+        processing: "Обработка...",
+        error: "Нещо се обърка, моля, опитайте отново.",
+        close: "Затвори",
+    }
+}
