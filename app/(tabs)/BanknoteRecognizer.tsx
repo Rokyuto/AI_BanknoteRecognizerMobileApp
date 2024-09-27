@@ -108,6 +108,7 @@ export default function BanknoteRecognizer() {
         } else {
             Speech.speak(translation[language].noRecognition, { pitch: 1.2, rate: 0.9, language: language });
         }
+        Speech.speak(`${translation[language].retakePhotoSpeech}`, { pitch: 1.2, rate: 0.9, language: language });
     };
     
 
