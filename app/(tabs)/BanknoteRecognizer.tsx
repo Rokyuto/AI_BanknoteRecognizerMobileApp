@@ -90,6 +90,7 @@ export default function BanknoteRecognizer() {
         } catch (error) {
             console.error("Error recognizing banknote:", error);
             setErrorMessage(translation[language].error)
+            Speech.speak(translation[language].error, { pitch: 1.2, rate: 0.9, language: language });
         }
         finally{
             setLoading(false)
