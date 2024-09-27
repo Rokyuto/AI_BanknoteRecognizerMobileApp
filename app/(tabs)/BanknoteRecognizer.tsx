@@ -25,6 +25,7 @@ export default function BanknoteRecognizer() {
 
     if (!permission.granted) {
         // Camera permissions are not granted yet.
+        Speech.speak(`${translation[language].permission}.${translation[language].clickPermissionButtonSpeech}`, { pitch: 1.2, rate: 0.9, language: language });
         return (
             <View style={styles.permissionContainer}>
                 <View style={styles.messageBox}>
@@ -35,6 +36,9 @@ export default function BanknoteRecognizer() {
                 </TouchableOpacity>
             </View>
         );
+    }
+    if(permission.granted && photoUri == null){
+        Speech.speak(`${translation[language].note}.`, { pitch: 1.2, rate: 0.9, language: language });
     }
 
     async function takePhoto() {
