@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import JSONResponse
 from ultralytics import YOLO
@@ -11,7 +12,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # You can restrict this to specific domains later
+    allow_origins=["https://rokyuto-1.onrender.com"],  # Use my server domain
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -21,12 +22,12 @@ app.add_middleware(
 model = YOLO('model/yolov8_best.pt')
 
 
-@app.get("/")
+@app.get("/api/BanknoteRecognitionApp/")
 async def root():
     return {"message": "Banknote Recognition Backend is running"}
 
 
-@app.post("/recognize/")
+@app.post("/api/BanknoteRecognitionApp/recognize/")
 async def recognize_banknote(file: UploadFile = File(...)):  # POST method
     # Read the uploaded image
     contents = await file.read()
@@ -84,4 +85,4 @@ async def recognize_banknote(file: UploadFile = File(...)):  # POST method
 # Run the app
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="172.16.133.101", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))

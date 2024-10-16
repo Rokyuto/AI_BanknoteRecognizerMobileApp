@@ -57,8 +57,8 @@ export default function HomeScreen() {
 
       {/* Language Selection Buttons */}
       <View style={styles.languageButtonsContainer}>
-        <Button title="English" onPress={() => handleLanguageChange('en')} color={language === 'en' ? '#00bfff' : '#005f73'} />
-        <Button title="Български" onPress={() => handleLanguageChange('bg')} color={language === 'bg' ? '#00bfff' : '#005f73'} />
+        <Button title="English" onPress={() => handleLanguageChange('en')} color={language === 'en' ? '#005f73' : '#00bfff'} />
+        <Button title="Български" onPress={() => handleLanguageChange('bg')} color={language === 'bg' ? '#005f73' : '#00bfff'} />
       </View>
     </ParallaxScrollView>
   );

@@ -10,12 +10,14 @@ import { useLanguage } from '@/context/languageContext'; // USE THE CHOSEN LANGU
 export default function BanknoteRecognizer() {
     const [facing, setFacing] = useState<CameraType>('back'); // BACK Camera State
     const [permission, requestPermission] = useCameraPermissions(); // Permission for using the Camera
-    const [photoUri, setPhotoUri] = useState<string | null>(null); // CAPTURED PHOTO State
     const cameraRef = useRef<Camera | null>(null); // Ref for camera
+    
+    const [photoUri, setPhotoUri] = useState<string | null>(null); // CAPTURED PHOTO State
     const [recognizedBanknote, setRecognizedBanknote] = useState(null); // Recognition State
     const [resultImage, setResultImage] = useState<string | null>(null); // Result image state
     const [loading, setLoading] = useState(false); // Loading State
     const [errorMessage, setErrorMessage] = useState<string | null>(null); // ErrorMessage State
+
     const { language } = useLanguage(); // Access language from context
 
     if (!permission) {
@@ -75,7 +77,7 @@ export default function BanknoteRecognizer() {
             // Axios POST request to the FastAPI backend
             const axiosResponse = await axios({
                 method: 'POST',
-                url: 'http://172.16.133.101:8000/recognize/',
+                url: 'https://rokyuto-1.onrender.com/api/BanknoteRecognitionApp/recognize/', // http://172.16.133.101:8000
                 data: formData, // Send the formData
                 headers: {
                     'Content-Type': 'multipart/form-data',
