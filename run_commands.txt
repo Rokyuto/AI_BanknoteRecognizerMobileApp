@@ -1,0 +1,2 @@
+uvicorn app:app --host 172.16.133.101 --port 8000
+npx expo start
