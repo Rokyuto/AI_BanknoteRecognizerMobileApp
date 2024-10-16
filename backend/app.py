@@ -1,4 +1,3 @@
-import os
 from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import JSONResponse
 from ultralytics import YOLO
@@ -12,7 +11,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://ai-banknoterecognizermobileapp.onrender.com"],
+    allow_origins=["*"],  # You can restrict this to specific domains later
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -85,4 +84,4 @@ async def recognize_banknote(file: UploadFile = File(...)):  # POST method
 # Run the app
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))
+    uvicorn.run(app, host="172.16.133.101", port=8000)
