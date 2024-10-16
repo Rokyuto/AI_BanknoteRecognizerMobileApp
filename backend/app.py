@@ -27,7 +27,7 @@ async def root():
     return {"message": "Banknote Recognition Backend is running"}
 
 
-@app.post("/api/BanknoteRecognitionApp/recognize/")
+@app.post("https://rokyuto-1.onrender.com/api/BanknoteRecognitionApp/recognize/")
 async def recognize_banknote(file: UploadFile = File(...)):  # POST method
     # Read the uploaded image
     contents = await file.read()
