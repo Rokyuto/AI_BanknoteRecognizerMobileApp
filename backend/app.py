@@ -17,8 +17,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load your fine-tuned YOLO model
-model = YOLO('model/yolov8_best.pt')
+# Load fine-tuned YOLO model
+model = YOLO('model/yolo11m.pt')
+#model = YOLO('model/yolov11m.pt')
 
 
 @app.get("/")
@@ -84,4 +85,4 @@ async def recognize_banknote(file: UploadFile = File(...)):  # POST method
 # Run the app
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="172.16.133.101", port=8000)
+    uvicorn.run(app, host="172.16.133.102", port=8000)

@@ -75,7 +75,7 @@ export default function BanknoteRecognizer() {
             // Axios POST request to the FastAPI backend
             const axiosResponse = await axios({
                 method: 'POST',
-                url: 'http://172.16.133.101:8000/recognize/',
+                url: 'http://172.16.133.102:8000/recognize/',
                 data: formData, // Send the formData
                 headers: {
                     'Content-Type': 'multipart/form-data',
