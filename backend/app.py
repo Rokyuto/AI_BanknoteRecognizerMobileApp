@@ -18,8 +18,8 @@ app.add_middleware(
 )
 
 # Load fine-tuned YOLO model
-model = YOLO('model/yolo_v8_medium.pt')
-#model = YOLO('model/yolo11m.pt')
+#model = YOLO('model/yolov8_best.pt')
+model = YOLO('model/yolo11m.pt')
 
 
 @app.get("/")
