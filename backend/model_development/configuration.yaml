@@ -1,0 +1,4 @@
+train: E:/Projects/#AI_Projects/AI_BanknotesRecognizer/dataset/images/train
+val: E:/Projects/#AI_Projects/AI_BanknotesRecognizer/dataset/images/val
+nc: 10
+names: ['5 BGN', '10 BGN', '20 BGN', '50 BGN', '100 BGN', '5 EUR', '10 EUR', '20 EUR', '50 EUR', '100 EUR']  # Banknote Categories
